@@ -6,7 +6,6 @@ import de.dafuqs.fractal.interfaces.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.screens.inventory.*;
 import net.minecraft.client.input.*;
-import net.minecraft.client.renderer.*;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
@@ -42,7 +41,7 @@ public abstract class CreativeInventoryScreenAddTabsMixin extends AbstractContai
 	private int fractal$x2, fractal$h2; // right tabs
 
 	@Inject(method = "extractRenderState", at = @At(value = "TAIL"))
-	public void fractal$render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+	public void fractal$render(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
 		if (!(selectedTab instanceof ICreativeTabParent parent) || parent.fractal$getChildren().isEmpty()) return;
 		
 		var matrices = guiGraphics.pose();
@@ -79,8 +78,8 @@ public abstract class CreativeInventoryScreenAddTabsMixin extends AbstractContai
 			Identifier subtabTextureID = thisChildSelected
 					? rendersOnTheRight ? style.selectedSubtabTextureRight() : style.selectedSubtabTextureLeft()
 					: rendersOnTheRight ? style.unselectedSubtabTextureRight() : style.unselectedSubtabTextureLeft();
-			
-			guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, subtabTextureID, curX - tabStartOffset, curY, 72, 11);
+
+			guiGraphics.blitSprite(GuiPipeline.TEXTURED, subtabTextureID, curX - tabStartOffset, curY, 72, 11);
 			
 			int textOffset = thisChildSelected ? 3 : 0; // makes the text pop slightly outwards if selected
 			int textColor = child.getStyle().subtabNameTextColor();
@@ -132,6 +131,7 @@ public abstract class CreativeInventoryScreenAddTabsMixin extends AbstractContai
 					
 					this.scrollOffs = 0.0F;
 					this.menu.scrollTo(0.0F);
+					this.updateSlotWidgets();
 					cir.setReturnValue(true);
 					return;
 				}

@@ -1,16 +1,12 @@
 package de.dafuqs.fractal.impl.client;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.resources.ReloadableResourceManager;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
-import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.*;
+import net.minecraft.resources.*;
+import net.minecraft.server.packs.resources.*;
+import net.minecraft.util.profiling.*;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import java.io.*;
 
 public class SmallFontRenderer {
 	
@@ -53,7 +49,7 @@ public class SmallFontRenderer {
 			if (!forceUnicode && c <= 0x7F) {
 				int u = (c % 16) * 4;
 				int v = (c / 16) * 6;
-				ctx.blit(RenderPipelines.GUI_TEXTURED, TINYFONT_TEXTURE, xPos+(rtl?-8:8), 0, u*2, v*2, 8, 12, 128, 96, textColor);
+				ctx.blit(GuiPipeline.TEXTURED, TINYFONT_TEXTURE, xPos + (rtl ? -8 : 8), 0, u * 2, v * 2, 8, 12, 128, 96, textColor);
 				advance = 8;
 			} else {
 				if (!hasRegisteredReloader) {
@@ -66,7 +62,7 @@ public class SmallFontRenderer {
 				var ch = SILVER.chars().get(c);
 				if (ch == null) continue;
 				advance = ch.xAdvance();
-				ctx.blit(RenderPipelines.GUI_TEXTURED, ch.page(), xPos+ch.xOffset()+(rtl?-advance:8), ch.yOffset()-2, ch.x(), ch.y(), ch.width(), ch.height(), SILVER.scaleW(), SILVER.scaleH(), textColor);
+				ctx.blit(GuiPipeline.TEXTURED, ch.page(), xPos + ch.xOffset() + (rtl ? -advance : 8), ch.yOffset() - 2, ch.x(), ch.y(), ch.width(), ch.height(), SILVER.scaleW(), SILVER.scaleH(), textColor);
 			}
 			if (rtl) {
 				xPos -= advance;

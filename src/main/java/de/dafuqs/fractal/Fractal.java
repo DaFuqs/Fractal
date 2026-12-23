@@ -1,6 +1,5 @@
 package de.dafuqs.fractal;
 
-import net.minecraft.resources.*;
 import net.neoforged.fml.common.*;
 
 @Mod(Fractal.MODID)
@@ -196,10 +195,10 @@ public class Fractal {
 	public Fractal(IEventBus modBus, ModContainer modContainer) {
 		TABS.register("tab", () -> TAB);
 		TABS.register(modBus);
-	}*/
+	}
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MODID, path);
-	}
+	}*/
 
 }
