@@ -3,7 +3,7 @@ package de.dafuqs.fractal;
 import net.fabricmc.api.*;
 
 public class Fractal implements ModInitializer {
-	
+
 	/*
 	// Texture (put into \resources\assets\fractal\textures\gui\container\creative_inventory)
 	public static final Identifier BACKGROUND_TEXTURE = Identifier.fromNamespaceAndPath("fractal", "textures/gui/container/creative_inventory/custom_background.png");
